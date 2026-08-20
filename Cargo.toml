@@ -36,7 +36,10 @@ rcgen = { version = "0.14", features = ["zeroize"] }
 rmp-serde = "1.3.0"
 rmpv = { version = "1.3.0", features = ["with-serde"] }
 rpassword = "7.2.0"
-rusqlite = { version = "0.34.0", features = ["modern_sqlite"] }
+# coasys: bumped from 0.34 (old-deno alignment) to 0.40 (matches coasys/deno
+# v2.9.5's deno_cache). libsqlite3-sys is transitive at ^0.38, aligning with
+# the modern sqlite chain end-to-end.
+rusqlite = { version = "0.40", features = ["modern_sqlite"] }
 serde = { version = "1", features = ["derive", "rc"] }
 serde_bytes = "0.11.9"
 serde_json = "1"
